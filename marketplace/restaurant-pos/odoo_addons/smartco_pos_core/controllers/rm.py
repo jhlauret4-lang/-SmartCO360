@@ -19,7 +19,7 @@ CAPABILITIES={
  'restaurant.table':['floor_id','seats','table_number','floor_plan_layout','parent_id','parent_side'], 'calendar.event':['start','stop','smartco_table_id','smartco_pos_config_id'],
  'pos.order':['session_id','state','amount_total','amount_paid','currency_id','date_order'],
  'pos.order.line':['order_id','product_id','qty','total_cost','is_total_cost_computed'], 'pos.payment':['pos_order_id','amount'],
- 'pos.session':['config_id','state','move_id'], 'stock.picking':['state'], 'mrp.bom':['bom_line_ids','uom_id','product_qty'], 'mrp.bom.line':['uom_id','product_qty','product_id'], 'stock.quant':['location_id','quantity','reserved_quantity'], 'stock.warehouse.orderpoint':['qty_to_order','qty_forecast'], 'uom.uom':['name'],
+ 'pos.session':['config_id','state','move_ids'], 'stock.picking':['state'], 'mrp.bom':['bom_line_ids','uom_id','product_qty'], 'mrp.bom.line':['uom_id','product_qty','product_id'], 'stock.quant':['location_id','quantity','reserved_quantity'], 'stock.warehouse.orderpoint':['qty_to_order','qty_forecast'], 'uom.uom':['name'],
  'account.move':['state','line_ids'], 'smartco.pos.channel.event':['provider','external_ref','payload','config_id'],
  'smartco.pos.preparation':['config_id','station','state','write_date'],
  'restaurant.order.course':['order_id','name','index','fired','fired_date','line_ids'],

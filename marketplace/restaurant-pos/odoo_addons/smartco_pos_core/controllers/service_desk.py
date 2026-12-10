@@ -116,7 +116,62 @@ def limit_batch(records):
     return records
 
 
+def kitchen_layout(config):
+    layout = config.smartco_kitchen_layout or {'stations': [], 'equipment': {}}
+    revision = hashlib.sha256(json.dumps(layout, sort_keys=True).encode()).hexdigest()
+    return {**layout, 'revision': revision}
+
+
+def validate_layout(payload):
+    if len(payload) > 32000:
+        raise UserError('Plan de cuisine trop volumineux.')
+    data = json.loads(payload)
+    if not isinstance(data, dict) or set(data) != {'stations', 'equipment'}:
+        raise ValueError()
+    stations, equipment = data['stations'], data['equipment']
+    if not isinstance(stations, list) or len(stations) > 30 or not isinstance(equipment, dict) or len(equipment) > 100:
+        raise ValueError()
+
+    def text(value, maximum):
+        return isinstance(value, str) and 0 < len(value) <= maximum and value == value.strip()
+
+    identifiers, names, categories = set(), set(), set()
+    for station in stations:
+        if not isinstance(station, dict) or set(station) != {'id', 'name', 'minutes', 'categories'}:
+            raise ValueError()
+        ident, name, minutes, families = (station[key] for key in ('id', 'name', 'minutes', 'categories'))
+        if (not text(ident, 64) or not text(name, 60) or type(minutes) is not int or not 1 <= minutes <= 120
+                or not isinstance(families, list) or len(families) > 100 or not all(text(item, 200) for item in families)):
+            raise ValueError()
+        if ident in identifiers or name.casefold() in names or categories.intersection(families) or len(set(families)) != len(families):
+            raise UserError('Les postes et les affectations doivent être uniques.')
+        identifiers.add(ident)
+        names.add(name.casefold())
+        categories.update(families)
+    if any(not text(ident, 64) or type(count) is not int or not 1 <= count <= 999 for ident, count in equipment.items()):
+        raise ValueError()
+    return data
+
+
 class ServiceDesk(http.Controller):
+    @http.route('/smartco/pos/desk/kitchen-layout', type='http', auth='user', methods=['GET'])
+    @guarded()
+    def read_kitchen_layout(self, env, config):
+        return kitchen_layout(config)
+
+    @http.route('/smartco/pos/desk/kitchen-layout/save', type='http', auth='user', methods=['POST'], csrf=True)
+    @guarded(write=True)
+    def save_kitchen_layout(self, env, config, payload='', revision=''):
+        if not env.user.has_group('point_of_sale.group_pos_manager'):
+            raise AccessError('Droits de gestionnaire POS requis.')
+        layout = validate_layout(payload)
+        env.cr.execute('SELECT id FROM pos_config WHERE id = %s FOR UPDATE', (config.id,))
+        config.invalidate_recordset(['smartco_kitchen_layout'])
+        if revision != kitchen_layout(config)['revision']:
+            raise UserError('Le plan a changé. Rechargez les réglages cuisine.')
+        config.write({'smartco_kitchen_layout': layout})
+        return kitchen_layout(config)
+
     @http.route('/smartco/pos/desk/orders', type='http', auth='user', methods=['GET'])
     @guarded()
     def orders(self, env, config, order_id=''):

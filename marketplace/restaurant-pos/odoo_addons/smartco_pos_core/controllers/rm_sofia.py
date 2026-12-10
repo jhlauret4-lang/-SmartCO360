@@ -88,9 +88,9 @@ def snapshot(config_id,agent,days):
         seen={(r.provider,r.external_ref) for r in reviewed}; counts=Counter(r.provider.split(':')[1] for r in records if ('rm:'+r.provider.split(':')[1],r.external_ref) not in seen)
         out=contract.reception(counts)
     else:
-        group(env,'account.group_account_manager'); m=env['pos.session'];require_fields(m,['config_id','state','move_id','stop_at'])
+        group(env,'account.group_account_manager'); m=env['pos.session'];require_fields(m,['config_id','state','move_ids','stop_at'])
         sd=[('config_id','=',c.id)]; closed=bounded(m,sd+[('state','=','closed'),('stop_at','>=',start),('stop_at','<',stop)],LIMIT)
-        out=contract.accounting(len(closed),sum(not s.move_id for s in closed),m.search_count(sd+[('state','=','closing_control')]))
+        out=contract.accounting(len(closed),sum(not s.move_ids for s in closed),m.search_count(sd+[('state','=','closing_control')]))
     out.update(config_id=c.id,company_id=company,start=start.isoformat()+'Z',stop=stop.isoformat()+'Z',generated_at=now.isoformat()+'Z',llm_enabled=bool(llm_config()) and request.db.startswith('smartco_test_'))
     return out
 

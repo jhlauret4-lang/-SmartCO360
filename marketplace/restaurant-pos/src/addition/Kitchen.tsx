@@ -1,10 +1,9 @@
 import { useEffect, useState } from 'react'
 import { CakeSlice, Check, ChefHat, Flame, Martini, Plus, Settings2, Snowflake, TriangleAlert } from 'lucide-react'
-import { fetchPreparation, type Prep } from './odoo'
+import { fetchPreparation, readKitchenLayout, saveKitchenLayout, type KitchenLayout, type KitchenStation as Station, type Prep } from './odoo'
 import type { Product } from './data'
 import { KitchenEquipment, type EquipmentCounts } from './KitchenEquipment'
 
-type Station = { id:string; name:string; minutes:number; categories:string[] }
 type Entry = { id:number; order:string; name:string; category?:string; quantity:number; at:number }
 const defaults = [
   {id:'cold',name:'Froid',minutes:10,categories:['Salades','Entrées']},
@@ -33,7 +32,9 @@ function stored(key:string):{stations:Station[];equipment:EquipmentCounts} {
 
 export function Kitchen({settings,live,config,products,go}:{settings:boolean;live:boolean;config:number;products:Product[];go:(view:number)=>void}) {
   const key='smartco.kitchen.layout.'+(live?config:'demo')
-  const [{stations,equipment}]=useState(()=>stored(key))
+  const [{stations,equipment},setLayout]=useState<KitchenLayout>(()=>live?{stations:[],equipment:{}}:stored(key))
+  const [revision,setRevision]=useState('')
+  const [saving,setSaving]=useState(false)
   const [pickedEquipment,setPickedEquipment]=useState(equipment)
   const [equipmentZone,setEquipmentZone]=useState('')
   function changeEquipment(id:string,count:number){
@@ -55,6 +56,21 @@ export function Kitchen({settings,live,config,products,go}:{settings:boolean;liv
   const [now,setNow]=useState(Date.now)
   const [demoStart]=useState(Date.now)
   const categories=[...new Set([...products.map(product=>product.category),...draft.flatMap(station=>station.categories)])].sort()
+  useEffect(()=>{
+    if(!live||!config)return
+    const controller=new AbortController()
+    readKitchenLayout(config,controller.signal).then(result=>{
+      if(controller.signal.aborted)return
+      setLayout(result)
+      setDraft(result.stations)
+      setActiveIds(result.stations.map(station=>station.id))
+      setPickedEquipment(result.equipment)
+      setRevision(result.revision)
+    }).catch(error=>{
+      if(!controller.signal.aborted)setError(error instanceof Error?error.message:'Plan Odoo indisponible.')
+    })
+    return ()=>controller.abort()
+  },[config,live])
   useEffect(()=>{
     if(settings||!live||!config)return
     const controller=new AbortController()
@@ -96,9 +112,11 @@ export function Kitchen({settings,live,config,products,go}:{settings:boolean;liv
   if(settings)return <section className="kitchen">
     <header><h1>Réglages cuisine</h1><button onClick={()=>go(17)}>Voir la cuisine</button></header>
     <p>Créez vos postes dans l’ordre du plan. Affectez chaque famille de produits à un seul poste.</p>
-    <p>Les réglages sont enregistrés dans ce navigateur pour {live?'cet établissement':'la démonstration'}.</p>
-    <form onSubmit={event=>{
+    <p>{live?'Les réglages sont enregistrés dans Odoo pour cet établissement.':'Les réglages de démonstration sont enregistrés dans ce navigateur.'}</p>
+    {live&&!revision&&!error&&<p role="status">{config?'Chargement du plan Odoo…':'Sélectionnez un établissement Odoo.'}</p>}
+    <form onSubmit={async event=>{
       event.preventDefault()
+      if(saving||(live&&!revision))return
       const next=activeDraft.map(station=>({...station,name:station.name.trim()}))
       if(next.some(station=>!station.name)||new Set(next.map(station=>station.name.toLocaleLowerCase())).size!==next.length){
         setError('Donnez un nom différent à chaque poste.');return
@@ -107,10 +125,16 @@ export function Kitchen({settings,live,config,products,go}:{settings:boolean;liv
       if(new Set(assigned).size!==assigned.length){
         setError('Affectez chaque famille à un seul poste.');return
       }
-      try{localStorage.setItem(key,JSON.stringify({stations:next,equipment:pickedEquipment}));go(17)}
-      catch{setError('Le navigateur ne permet pas d’enregistrer les réglages.')}
+      const layout={stations:next,equipment:pickedEquipment}
+      setSaving(true)
+      try{
+        if(live)await saveKitchenLayout(config,layout,revision)
+        else localStorage.setItem(key,JSON.stringify(layout))
+        go(17)
+      }catch(error){setError(error instanceof Error?error.message:'Impossible d’enregistrer le plan.')}
+      finally{setSaving(false)}
     }}>
-      <fieldset className="kitchen-catalog">
+      <fieldset className="kitchen-catalog" disabled={saving||(live&&!revision)}>
         <legend>Catégorie d’équipements</legend>
         {defaults.map(template=>{
           const StationIcon=stationIcons[template.id as keyof typeof stationIcons]
@@ -151,12 +175,13 @@ export function Kitchen({settings,live,config,products,go}:{settings:boolean;liv
         }}><Plus size={16}/> Ajouter un poste</button>
       </div>
       {error&&<p role="alert">{error}</p>}
-      <div className="kitchen-confirm"><button type="submit" disabled={live&&!config}><Check size={18}/> Confirmer</button></div>
+      <div className="kitchen-confirm"><button type="submit" disabled={saving||(live&&!revision)}><Check size={18}/> Confirmer</button></div>
     </form>
   </section>
   return <section className="kitchen">
     <header><h1>Cuisine</h1><button onClick={()=>go(18)}><Settings2 size={17}/> Réglages cuisine</button></header>
     <p role="status">{!live?'Démonstration · tickets simulés':old?'Actualisation Odoo indisponible'+(sync?' · dernières données reçues affichées':''):sync?'Flux Odoo · actualisé à '+new Date(sync).toLocaleTimeString('fr-FR'):config?'Connexion au flux Odoo…':'Sélectionnez un établissement Odoo.'}</p>
+    {error&&<p role="alert">{error}</p>}
     {live&&prep&&<p>Envois et annulations du service. Les seuils mesurent le temps écoulé depuis l’envoi.</p>}
     {live&&prep&&(prep.lines.truncated||prep.orders.truncated)&&<p role="alert">Flux partiel. Certains envois peuvent manquer.</p>}
     {!stations.length&&<p>Configurez les postes pour afficher votre plan de cuisine. Les familles sans poste apparaissent dans « À affecter ».</p>}

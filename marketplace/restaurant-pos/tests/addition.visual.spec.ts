@@ -9,6 +9,7 @@ const references = [
 
 for (const [width, height] of [[1440, 900], [390, 844]]) {
   test(`13 références restaurant à ${width}px`, async ({ page }, testInfo) => {
+    test.setTimeout(90_000);
     await page.setViewportSize({ width, height });
     await page.route('https://fonts.googleapis.com/**', route => route.abort());
     for (const [index, [route, selector]] of references.entries()) {

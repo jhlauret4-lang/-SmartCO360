@@ -5,6 +5,7 @@ class Config(models.Model):
     _inherit = 'pos.config'
     smartco_siret = fields.Char(size=14)
     smartco_kind = fields.Char()
+    smartco_kitchen_layout = fields.Json(copy=False)
 
 class Booking(models.Model):
     _inherit = 'calendar.event'

@@ -137,3 +137,11 @@ export const queueDeskPrint=(id:number,ticket:number)=>
   command<{job_id:number;state:string}>('desk/print',id,{event_id:String(ticket)})
 export const readOperations=(id:number,area:string,signal:AbortSignal)=>
   json<{title:string;rows:{name:string;value:string}[]}>(query('desk/operations',id)+'&'+new URLSearchParams({area}),signal)
+
+export type KitchenStation = {id:string;name:string;minutes:number;categories:string[]}
+export type KitchenLayout = {stations:KitchenStation[];equipment:Record<string,number>}
+type StoredKitchenLayout = KitchenLayout & {revision:string}
+export const readKitchenLayout=(id:number,signal:AbortSignal)=>
+  json<StoredKitchenLayout>(query('desk/kitchen-layout',id),signal)
+export const saveKitchenLayout=(id:number,layout:KitchenLayout,revision:string)=>
+  command<StoredKitchenLayout>('desk/kitchen-layout/save',id,{payload:JSON.stringify(layout),revision})

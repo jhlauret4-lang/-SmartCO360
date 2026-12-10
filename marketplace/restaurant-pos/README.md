@@ -1,3 +1,11 @@
+# SmartCo 360 Marketplace · Restaurant & Bar POS
+
+Module React 19 et Tailwind avec addons Odoo 20 Community. Dans ce répertoire, lancer `npm ci`, puis `npm run build` ou `npm run dev` avec Node 22. L’espace restaurateur est disponible à `/addition.html`. Le serveur d’exploitation présente les routes `/smartco/` et les parcours natifs Odoo sur la même origine.
+
+Consulter le [rapport de qualification](TEST_REPORT.md), le [journal des modifications](CHANGELOG.md), les [prochains jalons](NEXT_WAVES.md) et le [contrat de la passerelle IVR/360](odoo_addons/smartco_ivr_bridge/README.md).
+
+---
+
 # SmartCo Restaurant OS — POS00–06 / v0.6
 Prototype autonome, non fiscal, non destiné à encaisser. Node 22 : `npm install && npm run dev`; `npm run build` pour compiler. Déployer sous HTTPS à la racine. Données de démonstration volatiles.
 
