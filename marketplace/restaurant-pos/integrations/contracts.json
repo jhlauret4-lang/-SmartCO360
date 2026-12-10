@@ -1,0 +1,1 @@
+{"whatsapp":{"transport":"Meta Cloud API","verify":"X-Hub-Signature-256 on raw body","dedup":"message id","actions":["reservation.draft","menu.read"],"status":"contract_only"},"jambonz":{"transport":"HTTPS webhook","actions":["reservation.draft","human.transfer"],"status":"contract_only"},"sofia":{"mode":"read_only","human_approval":true,"status":"brief_only"}}

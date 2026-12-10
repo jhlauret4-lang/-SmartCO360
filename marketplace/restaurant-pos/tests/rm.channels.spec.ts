@@ -1,0 +1,13 @@
+import {test,expect} from '@playwright/test';
+for(const [width,height] of [[1024,768],[768,1024],[1366,1024],[800,1280],[390,844],[360,800],[1440,900]]) test(`RM04 channels ${width}x${height}`,async({page})=>{
+ const errors:string[]=[];page.on('pageerror',e=>errors.push(e.message));await page.setViewportSize({width,height});const batch=(rows:object[])=>({rows,truncated:false});
+ await page.route('**/smartco/pos/ux45/configs',r=>r.fulfill({json:batch([{id:1,name:'Odoo fixture'}])}));
+ await page.route('**/smartco/pos/rm/catalog?*',r=>r.fulfill({json:{products:batch([{id:1,name:'Café'}]),tables:batch([])}}));
+ await page.route('**/smartco/pos/rm/capabilities?*',r=>r.fulfill({json:{version:'20.0 fixture',intake_staging:true,modules:{},models:{}}}));
+ await page.route('**/smartco/pos/rm/native/setup?*',r=>r.fulfill({json:{enabled:false,company:'Fixture',config:'Fixture',session:'opened',payment_methods:batch([]),native_preparation:true,native_url:'/pos/ui/1',payment_api_enabled:false}}));
+ await page.route('**/smartco/pos/rm/service/floor?*',r=>r.fulfill({json:{floors:[],tables:[],native_url:'/pos/ui/1',note:'Fixture salle'}}));
+ await page.route('**/smartco/pos/rm/service/bookings?*',r=>r.fulfill({json:{rows:[],enabled:false,truncated:false,native_booking_models:[],note:'Fixture réservation'}}));
+ await page.route('**/smartco/pos/rm/service/preparation?*',r=>r.fulfill({json:{orders:batch([]),lines:batch([]),courses:batch([]),native_url:'/pos/ui/1',note:'Fixture préparation'}}));
+ await page.route('**/smartco/pos/rm/channels?*',r=>r.fulfill({json:{mode:'mobile',service:'table',links:[{name:'Table 1',url:'/pos-self/1?access_token=test'}],inbox:[{reference:'whatsapp-fixture123',channel:'whatsapp',text:'Deux cafés fixture',date:'2026-12-08',reviewed:false}],truncated:false}}));
+ await page.goto('/');await page.getByRole('button',{name:'Restaurant Management',exact:true}).click();await expect(page.getByText('Deux cafés fixture',{exact:true})).toBeVisible();await expect(page.getByRole('link',{name:'Ouvrir Table 1'})).toHaveAttribute('href','/pos-self/1?access_token=test');await page.getByRole('button',{name:'Préparer la demande supervisée'}).click();await expect(page.getByLabel('Canal',{exact:true})).toHaveValue('whatsapp');await expect(page.getByLabel('Canal',{exact:true})).toBeDisabled();await expect(page.getByText('Référence : whatsapp-fixture123')).toBeVisible();await expect(page.getByRole('button',{name:'Enregistrer la demande'})).toBeDisabled();expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBeTruthy();expect(errors).toEqual([]);
+});

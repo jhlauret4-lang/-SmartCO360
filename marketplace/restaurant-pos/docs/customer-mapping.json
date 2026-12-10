@@ -1,0 +1,9 @@
+[
+ {"screen":"Portail client / identité et langue","models":["pos.config","res.lang"],"fields":["name","self_ordering_primary_color","self_ordering_available_language_ids"],"status":"projection"},
+ {"screen":"Menu / catégories","models":["product.product","product.template","pos.category"],"fields":["name","self_order_available","available_in_pos","pos_categ_ids"],"status":"projection; prix et allergènes non confirmés"},
+ {"screen":"Demande de réservation","models":["smartco.pos.channel.event","calendar.event","restaurant.table"],"status":"inbox existante puis revue; aucune réservation directe"},
+ {"screen":"QR et paiement","models":["pos.config","restaurant.table","pos.order","pos.payment"],"status":"workflow natif; QR table non exposé"},
+ {"screen":"Borne","models":["pos.config","pos.order","pos.payment"],"status":"affichage tactile; borne transactionnelle native"},
+ {"screen":"Fidélité","models":["loyalty.program","loyalty.card","loyalty.rule","loyalty.reward"],"status":"information seulement; pas de solde public"},
+ {"screen":"PWA","models":["pos.config"],"status":"manifest dynamique; réseau uniquement"}
+]

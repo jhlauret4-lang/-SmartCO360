@@ -1,0 +1,28 @@
+{
+  "name": "smartco-restaurant-os",
+  "version": "0.48.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "typecheck": "tsc --noEmit",
+    "test:responsive": "playwright test -c playwright.go.config.ts",
+    "test:staging": "playwright test -c playwright.ux45.config.ts"
+  },
+  "dependencies": {
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "vite": "^6.0.0",
+    "typescript": "^5.7.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "tailwindcss": "^4.0.0",
+    "@tailwindcss/vite": "^4.0.0",
+    "@playwright/test": "1.51.1"
+  },
+  "engines": {
+    "node": ">=22 <23"
+  }
+}

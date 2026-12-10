@@ -1,0 +1,59 @@
+Name                                                        Stmts   Miss  Cover   Missing
+-----------------------------------------------------------------------------------------
+edge/edge.py                                                   20     20     0%   2-21
+edge/escpos.py                                                  7      0   100%
+edge/outbox.py                                                 16      0   100%
+edge/print_queue.py                                            18      0   100%
+edge/replay_go.py                                              15      0   100%
+edge/transport45.py                                            17      2    88%   18-19
+odoo_addons/smartco_pos_core/__init__.py                        2      2     0%   1-2
+odoo_addons/smartco_pos_core/__manifest__.py                    1      1     0%   1
+odoo_addons/smartco_pos_core/controllers/__init__.py           25     25     0%   1-48
+odoo_addons/smartco_pos_core/controllers/alignment.py          11     11     0%   1-12
+odoo_addons/smartco_pos_core/controllers/catalog.py            10     10     0%   1-10
+odoo_addons/smartco_pos_core/controllers/commerce.py           59     59     0%   1-60
+odoo_addons/smartco_pos_core/controllers/commercial40.py       59     59     0%   1-60
+odoo_addons/smartco_pos_core/controllers/core.py               52     52     0%   1-79
+odoo_addons/smartco_pos_core/controllers/go.py                 30     30     0%   2-35
+odoo_addons/smartco_pos_core/controllers/management.py         19     19     0%   1-28
+odoo_addons/smartco_pos_core/controllers/omni.py               20     20     0%   1-21
+odoo_addons/smartco_pos_core/controllers/pilot.py              14     14     0%   1-17
+odoo_addons/smartco_pos_core/controllers/pos36.py              28     28     0%   2-31
+odoo_addons/smartco_pos_core/controllers/rm.py                 98     98     0%   4-123
+odoo_addons/smartco_pos_core/controllers/rm_accounting.py      59     59     0%   2-66
+odoo_addons/smartco_pos_core/controllers/rm_channels.py        91     91     0%   2-105
+odoo_addons/smartco_pos_core/controllers/rm_cost.py            86     86     0%   2-100
+odoo_addons/smartco_pos_core/controllers/rm_customer.py        66     66     0%   4-83
+odoo_addons/smartco_pos_core/controllers/rm_delivery.py       120    120     0%   2-133
+odoo_addons/smartco_pos_core/controllers/rm_franchise.py       99     99     0%   4-114
+odoo_addons/smartco_pos_core/controllers/rm_knowledge.py       69     69     0%   2-77
+odoo_addons/smartco_pos_core/controllers/rm_native.py         120    120     0%   4-138
+odoo_addons/smartco_pos_core/controllers/rm_service.py         90     90     0%   4-110
+odoo_addons/smartco_pos_core/controllers/rm_sofia.py          101    101     0%   2-115
+odoo_addons/smartco_pos_core/controllers/transactions.py       35     35     0%   1-45
+odoo_addons/smartco_pos_core/controllers/ux43.py               49     49     0%   2-54
+odoo_addons/smartco_pos_core/controllers/ux44.py               26     26     0%   1-27
+odoo_addons/smartco_pos_core/controllers/ux45.py               63     63     0%   2-74
+odoo_addons/smartco_pos_core/models/__init__.py                 2      2     0%   1-3
+odoo_addons/smartco_pos_core/models/alignment.py              123    123     0%   1-149
+odoo_addons/smartco_pos_core/models/commercial40.py            10     10     0%   1-10
+odoo_addons/smartco_pos_core/rm_accounting_contract.py         66      1    98%   9
+odoo_addons/smartco_pos_core/rm_channels_contract.py           37      1    97%   15
+odoo_addons/smartco_pos_core/rm_contract.py                    59      3    95%   16, 27, 47
+odoo_addons/smartco_pos_core/rm_cost_contract.py               40      2    95%   10-11
+odoo_addons/smartco_pos_core/rm_customer_contract.py           46      0   100%
+odoo_addons/smartco_pos_core/rm_delivery_contract.py           84      2    98%   44, 105
+odoo_addons/smartco_pos_core/rm_franchise_contract.py          41      1    98%   11
+odoo_addons/smartco_pos_core/rm_knowledge_contract.py          71      0   100%
+odoo_addons/smartco_pos_core/rm_native_contract.py             13      0   100%
+odoo_addons/smartco_pos_core/rm_service_contract.py            26      0   100%
+odoo_addons/smartco_pos_core/rm_sofia_contract.py              83      0   100%
+odoo_addons/smartco_pos_core/tests/__init__.py                  1      1     0%   1
+odoo_addons/smartco_pos_core/tests/test_contract.py            20     20     0%   1-21
+scripts/audit-go.py                                            32     32     0%   2-35
+scripts/check-mapping.py                                       14     14     0%   1-14
+scripts/load-pilot.py                                          11     11     0%   2-12
+scripts/normalize-qonto.py                                     12     12     0%   3-14
+scripts/recette-responsive.py                                  26     26     0%   4-29
+-----------------------------------------------------------------------------------------
+TOTAL                                                        2412   1785    26%
