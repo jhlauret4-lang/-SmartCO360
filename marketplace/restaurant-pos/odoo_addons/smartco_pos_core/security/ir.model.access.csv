@@ -1,0 +1,8 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_preparation,smartco preparation,model_smartco_pos_preparation,point_of_sale.group_pos_manager,1,1,1,0
+access_audit_event,smartco audit_event,model_smartco_pos_audit_event,point_of_sale.group_pos_manager,1,0,1,0
+access_edge_event,smartco edge_event,model_smartco_pos_edge_event,point_of_sale.group_pos_manager,1,1,1,0
+access_device,smartco device,model_smartco_pos_device,point_of_sale.group_pos_manager,1,1,1,0
+access_shift,smartco shift,model_smartco_pos_shift,point_of_sale.group_pos_manager,1,1,1,0
+access_menu_item,smartco menu_item,model_smartco_pos_menu_item,point_of_sale.group_pos_manager,1,1,1,0
+access_channel_event,smartco channel_event,model_smartco_pos_channel_event,point_of_sale.group_pos_manager,1,1,1,0

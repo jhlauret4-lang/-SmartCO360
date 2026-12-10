@@ -1,0 +1,39 @@
+stages: [verify, build, responsive, package]
+variables:
+  npm_config_audit: 'false'
+  npm_config_fund: 'false'
+verify:
+  image: python:3.12-slim
+  stage: verify
+  script:
+    - python scripts/check-mapping.py
+    - python -m compileall -q odoo_addons edge scripts
+    - python -m unittest discover -s tests -p 'test_*.py' -v
+build:
+  image: node:22-bookworm
+  stage: build
+  script:
+    - 'test -f package-lock.json || { echo "Missing lockfile: run npm install locally or in an authorized runner and commit package-lock.json"; exit 1; }'
+    - npm ci
+    - npm run build
+  artifacts:
+    paths: [dist/, package-lock.json]
+responsive:
+  image: mcr.microsoft.com/playwright:v1.51.1-noble
+  stage: responsive
+  needs: [build]
+  script:
+    - npm ci
+    - npm run test:responsive
+  artifacts:
+    when: always
+    paths: [test-results/, playwright-report/]
+package_staging:
+  image: node:22-bookworm
+  stage: package
+  needs: [build, responsive, verify]
+  script:
+    - 'git ls-files --error-unmatch package-lock.json || { echo "Commit the lockfile before release"; exit 1; }'
+    - tar -czf smartco-staging.tgz dist odoo_addons edge scripts docs package-lock.json
+  artifacts:
+    paths: [smartco-staging.tgz]

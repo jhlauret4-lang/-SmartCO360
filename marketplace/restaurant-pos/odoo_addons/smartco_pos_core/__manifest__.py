@@ -1,0 +1,1 @@
+{'name': 'SmartCo POS Core', 'version': '20.0.0.48.0', 'depends': ['point_of_sale', 'pos_restaurant', 'account', 'stock', 'purchase', 'hr', 'crm', 'mrp', 'calendar', 'sale_management', 'hr_attendance', 'payment'], 'installable': True, 'license': 'LGPL-3', 'data': ['security/ir.access.csv', 'security/rules.xml']}

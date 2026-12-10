@@ -1,0 +1,212 @@
+[
+  {
+    "format": "1024x768",
+    "screen": "Plan de salle",
+    "status": "pass"
+  },
+  {
+    "format": "1024x768",
+    "screen": "Caisse",
+    "status": "pass"
+  },
+  {
+    "format": "1024x768",
+    "screen": "Cuisine",
+    "status": "pass"
+  },
+  {
+    "format": "1024x768",
+    "screen": "Encaissement",
+    "status": "pass"
+  },
+  {
+    "format": "1024x768",
+    "screen": "Sessions",
+    "status": "pass"
+  },
+  {
+    "format": "1024x768",
+    "screen": "Qualification GO",
+    "status": "pass"
+  },
+  {
+    "format": "768x1024",
+    "screen": "Plan de salle",
+    "status": "pass"
+  },
+  {
+    "format": "768x1024",
+    "screen": "Caisse",
+    "status": "pass"
+  },
+  {
+    "format": "768x1024",
+    "screen": "Cuisine",
+    "status": "pass"
+  },
+  {
+    "format": "768x1024",
+    "screen": "Encaissement",
+    "status": "pass"
+  },
+  {
+    "format": "768x1024",
+    "screen": "Sessions",
+    "status": "pass"
+  },
+  {
+    "format": "768x1024",
+    "screen": "Qualification GO",
+    "status": "pass"
+  },
+  {
+    "format": "1366x1024",
+    "screen": "Plan de salle",
+    "status": "pass"
+  },
+  {
+    "format": "1366x1024",
+    "screen": "Caisse",
+    "status": "pass"
+  },
+  {
+    "format": "1366x1024",
+    "screen": "Cuisine",
+    "status": "pass"
+  },
+  {
+    "format": "1366x1024",
+    "screen": "Encaissement",
+    "status": "pass"
+  },
+  {
+    "format": "1366x1024",
+    "screen": "Sessions",
+    "status": "pass"
+  },
+  {
+    "format": "1366x1024",
+    "screen": "Qualification GO",
+    "status": "pass"
+  },
+  {
+    "format": "800x1280",
+    "screen": "Plan de salle",
+    "status": "pass"
+  },
+  {
+    "format": "800x1280",
+    "screen": "Caisse",
+    "status": "pass"
+  },
+  {
+    "format": "800x1280",
+    "screen": "Cuisine",
+    "status": "pass"
+  },
+  {
+    "format": "800x1280",
+    "screen": "Encaissement",
+    "status": "pass"
+  },
+  {
+    "format": "800x1280",
+    "screen": "Sessions",
+    "status": "pass"
+  },
+  {
+    "format": "800x1280",
+    "screen": "Qualification GO",
+    "status": "pass"
+  },
+  {
+    "format": "390x844",
+    "screen": "Plan de salle",
+    "status": "pass"
+  },
+  {
+    "format": "390x844",
+    "screen": "Caisse",
+    "status": "pass"
+  },
+  {
+    "format": "390x844",
+    "screen": "Cuisine",
+    "status": "pass"
+  },
+  {
+    "format": "390x844",
+    "screen": "Encaissement",
+    "status": "pass"
+  },
+  {
+    "format": "390x844",
+    "screen": "Sessions",
+    "status": "pass"
+  },
+  {
+    "format": "390x844",
+    "screen": "Qualification GO",
+    "status": "pass"
+  },
+  {
+    "format": "360x800",
+    "screen": "Plan de salle",
+    "status": "pass"
+  },
+  {
+    "format": "360x800",
+    "screen": "Caisse",
+    "status": "pass"
+  },
+  {
+    "format": "360x800",
+    "screen": "Cuisine",
+    "status": "pass"
+  },
+  {
+    "format": "360x800",
+    "screen": "Encaissement",
+    "status": "pass"
+  },
+  {
+    "format": "360x800",
+    "screen": "Sessions",
+    "status": "pass"
+  },
+  {
+    "format": "360x800",
+    "screen": "Qualification GO",
+    "status": "pass"
+  },
+  {
+    "format": "1440x900",
+    "screen": "Plan de salle",
+    "status": "pass"
+  },
+  {
+    "format": "1440x900",
+    "screen": "Caisse",
+    "status": "pass"
+  },
+  {
+    "format": "1440x900",
+    "screen": "Cuisine",
+    "status": "pass"
+  },
+  {
+    "format": "1440x900",
+    "screen": "Encaissement",
+    "status": "pass"
+  },
+  {
+    "format": "1440x900",
+    "screen": "Sessions",
+    "status": "pass"
+  },
+  {
+    "format": "1440x900",
+    "screen": "Qualification GO",
+    "status": "pass"
+  }
+]

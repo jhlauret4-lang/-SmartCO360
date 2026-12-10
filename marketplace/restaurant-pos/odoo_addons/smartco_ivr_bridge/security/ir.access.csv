@@ -1,0 +1,7 @@
+id,name,model_id,group_id/id,operation,domain
+route_company,Routes par société,smartco.ivr.route,,crud,"[('company_id', 'in', company_ids)]"
+event_company,Appels par société,smartco.ivr.event,,crud,"[('company_id', 'in', company_ids)]"
+route_manager,Routage IVR,smartco.ivr.route,point_of_sale.group_pos_manager,cru,
+route_ingest,Routes IVR,smartco.ivr.route,group_ivr_ingest,r,
+event_manager,Appels IVR,smartco.ivr.event,point_of_sale.group_pos_manager,r,
+event_reader,Lecture SmartCo 360,smartco.ivr.event,group_360_read,r,

@@ -1,0 +1,491 @@
+[
+  {
+    "screen": "Accueil",
+    "models": [
+      "pos.config",
+      "pos.session",
+      "pos.order"
+    ],
+    "operation": "Lecture agrégée",
+    "status": "candidate_runtime_unverified"
+  },
+  {
+    "screen": "Plan de salle",
+    "models": [
+      "restaurant.floor",
+      "restaurant.table"
+    ],
+    "operation": "CRUD natif",
+    "status": "candidate_runtime_unverified"
+  },
+  {
+    "screen": "Caisse",
+    "models": [
+      "pos.order",
+      "pos.order.line",
+      "product.product"
+    ],
+    "operation": "Projection React et délégation POS natif; aucun paiement SmartCo direct",
+    "status": "candidate_runtime_unverified"
+  },
+  {
+    "screen": "Serveur",
+    "models": [
+      "pos.order",
+      "pos.order.line",
+      "restaurant.table"
+    ],
+    "operation": "Flux POS natif",
+    "status": "candidate_runtime_unverified"
+  },
+  {
+    "screen": "Cuisine",
+    "models": [
+      "pos.order.line",
+      "smartco.pos.preparation"
+    ],
+    "operation": "Transitions de préparation",
+    "status": "candidate_runtime_unverified"
+  },
+  {
+    "screen": "Encaissement",
+    "models": [
+      "pos.order",
+      "pos.payment",
+      "pos.payment.method"
+    ],
+    "operation": "Projection React et délégation POS natif; aucun paiement SmartCo direct",
+    "status": "candidate_runtime_unverified"
+  },
+  {
+    "screen": "Sessions",
+    "models": [
+      "pos.session"
+    ],
+    "operation": "Projection React et délégation POS natif; aucun paiement SmartCo direct",
+    "status": "candidate_runtime_unverified"
+  },
+  {
+    "screen": "Fiscalité",
+    "models": [
+      "pos.order",
+      "account.move",
+      "smartco.pos.audit.event"
+    ],
+    "operation": "Journal complémentaire non certifié",
+    "status": "candidate_runtime_unverified"
+  },
+  {
+    "screen": "Edge",
+    "models": [
+      "smartco.pos.edge.event",
+      "pos.order"
+    ],
+    "operation": "Réception idempotente à finaliser",
+    "status": "candidate_runtime_unverified"
+  },
+  {
+    "screen": "Matériel",
+    "models": [
+      "pos.config",
+      "smartco.pos.device"
+    ],
+    "operation": "Configuration périphérique",
+    "status": "candidate_runtime_unverified"
+  },
+  {
+    "screen": "Établissement",
+    "models": [
+      "res.company",
+      "pos.config"
+    ],
+    "operation": "Extension établissement",
+    "status": "candidate_runtime_unverified"
+  },
+  {
+    "screen": "Produits",
+    "models": [
+      "product.template",
+      "product.product"
+    ],
+    "operation": "CRUD natif",
+    "status": "candidate_runtime_unverified"
+  },
+  {
+    "screen": "Catégories",
+    "models": [
+      "pos.category"
+    ],
+    "operation": "CRUD natif",
+    "status": "candidate_runtime_unverified"
+  },
+  {
+    "screen": "TVA & tarifs",
+    "models": [
+      "account.tax",
+      "product.pricelist"
+    ],
+    "operation": "CRUD natif",
+    "status": "candidate_runtime_unverified"
+  },
+  {
+    "screen": "Utilisateurs",
+    "models": [
+      "res.users",
+      "res.groups",
+      "hr.employee"
+    ],
+    "operation": "Administration native",
+    "status": "candidate_runtime_unverified"
+  },
+  {
+    "screen": "Connexion Odoo",
+    "models": [
+      "res.company"
+    ],
+    "operation": "Diagnostic session, aucun secret navigateur",
+    "status": "candidate_runtime_unverified"
+  },
+  {
+    "screen": "Réservations",
+    "models": [
+      "calendar.event",
+      "res.partner",
+      "restaurant.table"
+    ],
+    "operation": "Extension calendrier",
+    "status": "candidate_runtime_unverified"
+  },
+  {
+    "screen": "Stocks",
+    "models": [
+      "stock.quant",
+      "stock.move",
+      "stock.warehouse"
+    ],
+    "operation": "Inventaire et mouvements natifs",
+    "status": "candidate_runtime_unverified"
+  },
+  {
+    "screen": "Recettes",
+    "models": [
+      "mrp.bom",
+      "mrp.bom.line",
+      "product.product"
+    ],
+    "operation": "Nomenclatures natives",
+    "status": "candidate_runtime_unverified"
+  },
+  {
+    "screen": "Achats",
+    "models": [
+      "purchase.order",
+      "purchase.order.line",
+      "stock.picking"
+    ],
+    "operation": "Workflow achat natif",
+    "status": "candidate_runtime_unverified"
+  },
+  {
+    "screen": "Factures",
+    "models": [
+      "account.move",
+      "account.move.line"
+    ],
+    "operation": "Factures fournisseurs natives",
+    "status": "candidate_runtime_unverified"
+  },
+  {
+    "screen": "Finance",
+    "models": [
+      "account.move",
+      "account.payment",
+      "account.bank.statement.line"
+    ],
+    "operation": "Agrégats comptables",
+    "status": "candidate_runtime_unverified"
+  },
+  {
+    "screen": "Personnel",
+    "models": [
+      "hr.employee",
+      "hr.attendance",
+      "smartco.pos.shift"
+    ],
+    "operation": "Planning complémentaire",
+    "status": "candidate_runtime_unverified"
+  },
+  {
+    "screen": "CRM",
+    "models": [
+      "res.partner",
+      "crm.lead",
+      "pos.order"
+    ],
+    "operation": "Contacts et historique natifs",
+    "status": "candidate_runtime_unverified"
+  },
+  {
+    "screen": "Fidélisation",
+    "models": [
+      "loyalty.program",
+      "loyalty.card",
+      "loyalty.rule",
+      "loyalty.reward"
+    ],
+    "operation": "Modules natifs si installés",
+    "status": "candidate_runtime_unverified"
+  },
+  {
+    "screen": "Menu digital",
+    "models": [
+      "product.template",
+      "pos.config",
+      "smartco.pos.menu.item"
+    ],
+    "operation": "Publication par établissement",
+    "status": "candidate_runtime_unverified"
+  },
+  {
+    "screen": "Click & Collect",
+    "models": [
+      "sale.order",
+      "sale.order.line",
+      "pos.order"
+    ],
+    "operation": "Commande native et canal",
+    "status": "candidate_runtime_unverified"
+  },
+  {
+    "screen": "Livraison",
+    "models": [
+      "sale.order",
+      "stock.picking",
+      "smartco.pos.channel.event"
+    ],
+    "operation": "Événements prestataires",
+    "status": "candidate_runtime_unverified"
+  },
+  {
+    "screen": "Paiement digital",
+    "models": [
+      "pos.payment",
+      "payment.transaction"
+    ],
+    "operation": "Prestataire et rapprochement natifs",
+    "status": "candidate_runtime_unverified"
+  },
+  {
+    "screen": "Franchise",
+    "models": [
+      "res.company",
+      "pos.config",
+      "pos.order",
+      "product.supplierinfo",
+      "product.template",
+      "product.product",
+      "purchase.requisition",
+      "purchase.order",
+      "res.partner",
+      "res.partner.category",
+      "sale.order",
+      "sale.order.line",
+      "account.move",
+      "stock.warehouse.orderpoint",
+      "stock.warehouse"
+    ],
+    "operation": "Projections RM10 dédiées, simulation royalties et export brouillon; achats/devis natifs",
+    "status": "candidate_runtime_unverified"
+  },
+  {
+    "screen": "Business Intelligence",
+    "models": [
+      "pos.order",
+      "pos.payment",
+      "sale.order",
+      "account.move"
+    ],
+    "operation": "Agrégats sans duplication",
+    "status": "candidate_runtime_unverified"
+  },
+  {
+    "screen": "Roadmap",
+    "models": [],
+    "operation": "Documentation uniquement",
+    "status": "documentation"
+  },
+  {
+    "screen": "Offres & abonnements",
+    "models": [
+      "res.company",
+      "payment.transaction"
+    ],
+    "operation": "Stripe test externe, aucun droit activé",
+    "status": "candidate_runtime_unverified"
+  },
+  {
+    "screen": "Onboarding restaurant",
+    "models": [
+      "pos.config",
+      "res.company"
+    ],
+    "operation": "Association SIRET vérifiée",
+    "status": "candidate_runtime_unverified"
+  },
+  {
+    "screen": "Marketplace restaurant",
+    "models": [
+      "crm.lead",
+      "product.product"
+    ],
+    "operation": "Demande de devis CRM, catalogue indicatif",
+    "status": "candidate_runtime_unverified"
+  },
+  {
+    "screen": "Comptoir",
+    "models": [
+      "pos.config",
+      "pos.session",
+      "pos.order",
+      "pos.order.line",
+      "pos.payment"
+    ],
+    "operation": "Projection React et délégation POS natif; aucun paiement SmartCo direct",
+    "status": "candidate_runtime_unverified"
+  },
+  {
+    "screen": "Restaurant Live UX42",
+    "models": [
+      "pos.config",
+      "restaurant.floor",
+      "restaurant.table",
+      "pos.order",
+      "smartco.pos.preparation"
+    ],
+    "operation": "Projection et accès POS natif",
+    "status": "candidate_runtime_unverified"
+  },
+  {
+    "screen": "Intégration UX43",
+    "models": [
+      "pos.config",
+      "restaurant.table",
+      "pos.category",
+      "smartco.pos.preparation"
+    ],
+    "operation": "Configuration native / KDS",
+    "status": "candidate_runtime_unverified"
+  },
+  {
+    "screen": "Mapping Odoo",
+    "models": [],
+    "operation": "Contrat technique",
+    "status": "documentation"
+  },
+  {
+    "screen": "Sofia",
+    "models": [
+      "pos.config",
+      "pos.order",
+      "pos.order.line",
+      "pos.session",
+      "stock.warehouse.orderpoint",
+      "purchase.order",
+      "product.product",
+      "smartco.pos.channel.event",
+      "account.move",
+      "ir.attachment"
+    ],
+    "operation": "RM09 : projections par établissement, missions de lecture et synthèse optionnelle, aucune transaction autonome ; RM13 : recherche documentaire approuvée par empreinte, projection dédiée",
+    "status": "candidate_runtime_unverified"
+  },
+  {
+    "screen": "Contrôle transactionnel",
+    "models": [
+      "pos.order",
+      "pos.payment",
+      "pos.session",
+      "stock.picking",
+      "account.move"
+    ],
+    "operation": "Lecture de rapprochement",
+    "status": "candidate_runtime_unverified"
+  },
+  {
+    "screen": "Transactions Odoo",
+    "models": [
+      "purchase.order",
+      "sale.order",
+      "stock.picking",
+      "account.move"
+    ],
+    "operation": "Méthodes natives autorisées",
+    "status": "candidate_runtime_unverified"
+  },
+  {
+    "screen": "Business Kit & pilote",
+    "models": [
+      "product.template",
+      "product.product",
+      "sale.order",
+      "res.company"
+    ],
+    "operation": "Devis natif",
+    "status": "candidate_runtime_unverified"
+  },
+  {
+    "screen": "Interfaces historiques",
+    "models": [],
+    "operation": "Démo uniquement",
+    "status": "demo_only"
+  },
+  {
+    "screen": "Qualification GO",
+    "models": [],
+    "operation": "Diagnostic technique",
+    "status": "documentation"
+  },
+  {
+    "screen": "Restaurant Management",
+    "models": [
+      "account.bank.statement.line",
+      "account.move",
+      "account.tax",
+      "calendar.event",
+      "mrp.bom",
+      "mrp.bom.line",
+      "pos.config",
+      "pos.order",
+      "pos.order.line",
+      "pos.payment",
+      "pos.payment.method",
+      "pos.prep.line",
+      "pos.prep.order",
+      "pos.session",
+      "product.pricelist",
+      "product.product",
+      "purchase.order",
+      "restaurant.floor",
+      "restaurant.order.course",
+      "restaurant.table",
+      "sale.order",
+      "smartco.pos.channel.event",
+      "smartco.pos.preparation",
+      "stock.picking",
+      "stock.quant",
+      "stock.warehouse.orderpoint",
+      "uom.uom"
+    ],
+    "operation": "Audit, demande supervisée, chiffrage et brouillon POS natif expérimental; paiement dans POS natif ; plan natif, réservation Calendar staging, deltas et suites natives ; RM06/RM07 : projections livraison, import déclaratif, BI par site et devise (pas de rapprochement bancaire automatique) ; brief Creative Studio JSON ; RM12 : campagne créative v2 et export texte, aucune publication"
+  },
+  {
+    "screen": "SmartCo Accounting",
+    "models": [
+      "res.company",
+      "account.move",
+      "account.bank.statement.line",
+      "account.journal"
+    ],
+    "operation": "Projection comptable et comparaison sans écriture"
+  }
+]

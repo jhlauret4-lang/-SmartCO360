@@ -1,0 +1,27 @@
+test_committed_ack_only (test_go.ReplayGO.test_committed_ack_only) ... ok
+test_outage_and_restart (test_go.ReplayGO.test_outage_and_restart) ... ok
+test_replay (test_outbox.TestOutbox.test_replay) ... ok
+test_no_double_claim (test_print_queue.TestQueue.test_no_double_claim) ... ok
+test_merge_and_sort (test_rm.RM.test_merge_and_sort) ... ok
+test_no_client_price (test_rm.RM.test_no_client_price) ... ok
+test_no_confirmation (test_rm.RM.test_no_confirmation) ... ok
+test_no_extra_pii (test_rm.RM.test_no_extra_pii) ... ok
+test_no_payment (test_rm.RM.test_no_payment) ... ok
+test_no_totals_truncated (test_rm.RM.test_no_totals_truncated) ... ok
+test_qty_boolean_and_total_limit (test_rm.RM.test_qty_boolean_and_total_limit) ... ok
+test_replay (test_rm.RM.test_replay) ... ok
+test_report_currency_and_signed (test_rm.RM.test_report_currency_and_signed) ... ok
+test_reservation (test_rm.RM.test_reservation) ... ok
+test_table_required (test_rm.RM.test_table_required) ... ok
+test_utc_required (test_rm.RM.test_utc_required) ... ok
+test_control_injection (test_ux44.UX44.test_control_injection) ... ok
+test_encoding (test_ux44.UX44.test_encoding) ... ok
+test_print_claim_race (test_ux44.UX44.test_print_claim_race) ... ok
+test_conflicting_replay (test_ux45.UX45.test_conflicting_replay) ... ok
+test_tcp_once_no_false_ack (test_ux45.UX45.test_tcp_once_no_false_ack) ... ok
+test_unknown_station (test_ux45.UX45.test_unknown_station) ... ok
+
+----------------------------------------------------------------------
+Ran 22 tests in 0.048s
+
+OK

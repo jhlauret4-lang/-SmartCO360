@@ -1,0 +1,22 @@
+        # Pilot only: native draft, never mark paid or override tax computation.
+        try:
+            with request.env.cr.savepoint():
+                session=record('pos.session',session_id)
+                if session.state!='opened': raise ValidationError('Session fermée')
+                data=json.loads(lines)
+                if not isinstance(data,list) or not 1<=len(data)<=50: raise ValidationError('Panier invalide')
+                vals=[]
+                for item in data:
+                    p=request.env['product.product'].search([('id','=',int(item['id'])),('available_in_pos','=',True),('company_id','in',[False,request.env.company.id])],limit=1)
+                    qty=int(item['qty'])
+                    if not p or not 1<=qty<=100: raise ValidationError('Article invalide')
+                    # No price supplied by browser. Native POS pricing contract still requires V20 validation.
+                    if not hasattr(session.config_id,'pricelist_id') or not session.config_id.pricelist_id: raise ValidationError('Tarif indisponible')
+                    price=session.config_id.pricelist_id._get_product_price(p,qty)
+                    vals.append((0,0,{'product_id':p.id,'qty':qty,'price_unit':price}))
+                order=request.env['pos.order'].create({'session_id':session.id,'lines':vals})
+                if order.state!='draft': raise ValidationError('État inattendu')
+            return request.make_json_response({'id':order.id,'state':order.state})
+        except (AccessError,UserError,ValidationError,ValueError,TypeError,KeyError,AttributeError):
+            return request.make_json_response({'error':'Brouillon refusé ou contrat V20 incompatible'},status=400)
+

@@ -1,0 +1,5 @@
+
+> smartco-restaurant-os@0.48.0 test:responsive
+> playwright test -c playwright.go.config.ts
+
+error: unknown command 'test'
