@@ -14,3 +14,30 @@
 [data-testid="rm-franchise"] label:has(input[type=checkbox]){flex-direction:row;min-height:44px;overflow-wrap:anywhere}
 [data-testid="rm-franchise"] select,[data-testid="rm-franchise"] input:not([type=checkbox]){width:100%;min-width:0}
 [data-testid="rm-franchise"] fieldset,[data-testid="rm-franchise"] article{min-width:0;overflow-wrap:anywhere}
+
+.workspace-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 14px;
+}
+.workspace-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 8px 12px;
+  border: 1px solid #d6e5dc;
+  border-radius: 8px;
+  background: white;
+  color: #214739;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+}
+.workspace-links a:hover {
+  background: #edf5ef;
+}
+.workspace-links a:focus-visible {
+  outline: 2px solid #214739;
+  outline-offset: 2px;
+}

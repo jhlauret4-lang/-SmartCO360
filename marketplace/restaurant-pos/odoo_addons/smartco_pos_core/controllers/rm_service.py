@@ -8,7 +8,7 @@ from odoo.http import request
 from odoo.exceptions import AccessError, UserError, ValidationError
 from .rm import context, requests_domain
 from .ux45 import response, read_rows
-from .rm_service_contract import reservation, table_projection, prep_delta, layout_projection
+from ..rm_service_contract import reservation, table_projection, prep_delta, layout_projection
 
 LIMIT=500
 NATIVE_BOOKING=('appointment.type','appointment.resource','restaurant.reservation')
@@ -56,7 +56,13 @@ class RMService(http.Controller):
             for e in ev[:LIMIT]:
                 p=e.payload or {}
                 if p.get('kind')!='reservation_request':continue
-                rows.append({'id':e.id,'table_id':p['table_id'],'covers':p['covers'],'start':p['start'],'stop':p['stop'],'booking_id':e.rm_booking_id.id or None})
+                booking=e.rm_booking_id
+                rows.append({'id':e.id,'table_id':booking.smartco_table_id.id if booking else p['table_id'],
+                             'covers':booking.smartco_covers if booking else p['covers'],
+                             'start':booking.start.isoformat()+'Z' if booking else p['start'],
+                             'stop':booking.stop.isoformat()+'Z' if booking else p['stop'],
+                             'booking_id':booking.id or None,
+                             'status':('confirmed' if booking.active else 'cancelled') if booking else 'pending_review'})
             return response({'rows':rows,'truncated':len(ev)>LIMIT,'enabled':booking_enabled(env),'native_booking_models':[m for m in NATIVE_BOOKING if m in env],'note':'File des demandes de réservation ; pas une liste d’attente client confirmée.'})
         except (AccessError,UserError,ValueError,TypeError,AttributeError,KeyError):return response({'error':'Réservations indisponibles'},409)
 

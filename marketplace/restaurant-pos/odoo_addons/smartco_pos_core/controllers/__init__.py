@@ -46,3 +46,5 @@ from . import rm_franchise
 from . import rm_accounting
 
 from . import rm_knowledge
+
+from . import service_desk

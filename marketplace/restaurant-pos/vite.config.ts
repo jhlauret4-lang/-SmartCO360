@@ -1,1 +1,1 @@
-import {defineConfig} from 'vite'; import tailwindcss from '@tailwindcss/vite'; export default defineConfig({plugins:[tailwindcss()],build:{rollupOptions:{input:{app:'index.html',public:'public-site.html',customer:'customer.html'}}}});
+import {defineConfig} from 'vite'; import tailwindcss from '@tailwindcss/vite'; export default defineConfig({plugins:[tailwindcss()],build:{rollupOptions:{input:{app:'index.html',public:'public-site.html',customer:'customer.html',service:'service.html',addition:'addition.html'}}}});

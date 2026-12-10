@@ -58,7 +58,7 @@ def build_quote(env,c,data):
         if p.type=='combo' or p.attribute_line_ids or p.to_weight or p.pos_optional_product_ids or p.combo_ids:
             raise ValidationError('Options, variants, combos and weighed goods must use native POS')
         if p in c._get_special_products() or ('tip_product_id' in c._fields and p==c.tip_product_id):raise ValidationError('Special product forbidden')
-        cmd={'product_id':p.id,'qty':item['qty'],'discount':0}
+        cmd={'product_id':p.id,'qty':item['qty'],'discount':item.get('discount', 0)}
         commands.append((0,0,cmd))
     pseudo.update({'lines':commands})
     for line in pseudo.lines:
@@ -66,7 +66,7 @@ def build_quote(env,c,data):
         line._onchange_amount_line_all()
         amounts=[line.price_unit,line.price_subtotal,line.price_subtotal_incl]
         if any(not math.isfinite(v) or v<0 for v in amounts):raise ValidationError('Invalid native prices')
-        native_lines.append({'product_id':line.product_id.id,'qty':line.qty,'discount':0,'price_unit':line.price_unit,'price_subtotal':line.price_subtotal,'price_subtotal_incl':line.price_subtotal_incl,'tax_ids':[(6,0,line.tax_ids.ids)]})
+        native_lines.append({'product_id':line.product_id.id,'qty':line.qty,'discount':line.discount,'price_unit':line.price_unit,'price_subtotal':line.price_subtotal,'price_subtotal_incl':line.price_subtotal_incl,'tax_ids':[(6,0,line.tax_ids.ids)]})
         public_lines.append({'product_id':line.product_id.id,'name':line.product_id.display_name,'qty':line.qty,'unit_price':line.price_unit,'subtotal':line.price_subtotal,'total':line.price_subtotal_incl,'tax_ids':sorted(line.tax_ids.ids)})
     totals=pseudo._get_order_tax_totals()
     total=totals['total_amount_currency']; tax=totals['tax_amount_currency']

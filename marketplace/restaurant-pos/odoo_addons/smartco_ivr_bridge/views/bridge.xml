@@ -1,0 +1,40 @@
+<odoo>
+    <record id="view_ivr_route_list" model="ir.ui.view">
+        <field name="model">smartco.ivr.route</field>
+        <field name="arch" type="xml">
+            <list><field name="number"/><field name="config_id"/><field name="company_id"/><field name="active"/></list>
+        </field>
+    </record>
+    <record id="view_ivr_route_form" model="ir.ui.view">
+        <field name="model">smartco.ivr.route</field>
+        <field name="arch" type="xml">
+            <form><sheet><group>
+                <field name="number"/><field name="config_id"/><field name="active"/>
+                <field name="booking_enabled"/><field name="transfer_number"/>
+            </group></sheet></form>
+        </field>
+    </record>
+    <record id="view_ivr_event_list" model="ir.ui.view">
+        <field name="model">smartco.ivr.event</field>
+        <field name="arch" type="xml">
+            <list create="0" edit="0" delete="0"><field name="create_date"/><field name="call_id"/><field name="config_id"/><field name="topic"/><field name="outcome"/><field name="booking_id"/></list>
+        </field>
+    </record>
+    <record id="view_ivr_event_form" model="ir.ui.view">
+        <field name="model">smartco.ivr.event</field>
+        <field name="arch" type="xml">
+            <form create="0" edit="0" delete="0"><sheet><group>
+                <field name="call_id"/><field name="event_key"/><field name="config_id"/><field name="topic"/><field name="outcome"/><field name="booking_id"/>
+            </group></sheet></form>
+        </field>
+    </record>
+    <record id="action_ivr_route" model="ir.actions.act_window">
+        <field name="name">Numéros entrants</field><field name="res_model">smartco.ivr.route</field><field name="view_mode">list,form</field>
+    </record>
+    <record id="action_ivr_event" model="ir.actions.act_window">
+        <field name="name">Journal des appels</field><field name="res_model">smartco.ivr.event</field><field name="view_mode">list,form</field>
+    </record>
+    <menuitem id="menu_ivr" name="Appels SmartCo" parent="point_of_sale.menu_point_root" groups="point_of_sale.group_pos_manager" sequence="85"/>
+    <menuitem id="menu_ivr_event" name="Journal des appels" parent="menu_ivr" action="action_ivr_event"/>
+    <menuitem id="menu_ivr_route" name="Numéros entrants" parent="menu_ivr" action="action_ivr_route"/>
+</odoo>

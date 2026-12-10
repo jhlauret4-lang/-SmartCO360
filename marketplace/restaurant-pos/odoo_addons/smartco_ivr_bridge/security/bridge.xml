@@ -1,0 +1,8 @@
+<odoo>
+    <record id="group_ivr_ingest" model="res.groups">
+        <field name="name">SmartCo IVR · Réception des appels</field>
+    </record>
+    <record id="group_360_read" model="res.groups">
+        <field name="name">SmartCo 360 · Lecture des appels</field>
+    </record>
+</odoo>
